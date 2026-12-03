@@ -1,14 +1,15 @@
 import { Router } from "express";
+import { getUsers, getUser } from "../controllers/user.controller.js";
+
+import authorize from "../middlewares/auth.middleware.js";
+import errorMiddleware from "../middlewares/error.middleware.js";
 
 const userRouter = Router();
 
-userRouter.get('/', (req, res) => {
-    res.send({ body: { title: "GET all users" } });
-});
-
-userRouter.get('/:id', (req, res) => {
-    res.send({ body: { title: "GET user by id" } });
-});
+// get all users
+userRouter.get('/', getUsers);
+// get user by id
+userRouter.get('/:id', authorize, getUser);
 
 userRouter.post('/', (req, res) => {
     res.send({ body: { title: "POST create user" } });
