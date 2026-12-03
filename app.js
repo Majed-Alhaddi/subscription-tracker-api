@@ -8,21 +8,23 @@ import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.routes.js';
 import subscriptionRouter from './routes/subscription.routes.js';
 import errorMiddleware from './middlewares/error.middleware.js';
+import arcjestMiddleware from './middlewares/arcjest.middleware.js';
 
 const app = express();
 
-// Middleware to parse JSON and URL-encoded requests
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
+// Middleware
+app.use(express.json()); // Parse JSON bodies
+app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
+app.use(cookieParser()); // Parse cookies for incoming requests
+
+app.use(errorMiddleware) // Apply error handling middleware
+app.use(arcjestMiddleware); // Apply Arcjest middleware to all routes
 
 // Routes
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/subscriptions', subscriptionRouter);
 
-// Error handling middleware
-app.use(errorMiddleware)
 
 
 app.get('/', (req, res) => {
