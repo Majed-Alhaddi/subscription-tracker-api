@@ -1,39 +1,41 @@
 import { Router } from "express";
+import authorize from "../middlewares/auth.middleware.js";
+import {
+    cancelSubscription,
+    createSubscription,
+    deleteSubscription,
+    getAllSubscriptions,
+    getSubscriptionById,
+    getUpcomingRenewals,
+    getUserSubscriptions,
+    updateSubscription
+} from "../controllers/subscription.controller.js";
 
 const subscriptionRouter = Router();
 
-subscriptionRouter.get('/', (req, res) => {
-    res.send({ body:{ title: "GET all subscriptions"} });
-});
 
-subscriptionRouter.get('/:id', (req, res) => {
-    res.send({ body:{ title: "GET subscription by id"} });
-});
+// GET all subscriptions
+subscriptionRouter.get('/', getAllSubscriptions);
 
-subscriptionRouter.post('/', (req, res) => {
-    res.send({ body:{ title: "POST create subscription"} });
-});
+// GET all subscriptions with upcoming renewals
+subscriptionRouter.get('/upcoming-renewals', authorize, getUpcomingRenewals);
 
-subscriptionRouter.put('/:id', (req, res) => {
-    res.send({ body:{ title: "PUT update subscription by id"} });
-}); 
+// create a new subscription
+subscriptionRouter.post('/', authorize, createSubscription);
 
-subscriptionRouter.delete('/:id', (req, res) => {
-    res.send({ body:{ title: "DELETE subscription by id"} });
-}); 
+// GET subscription by id
+subscriptionRouter.get('/:id', authorize, getSubscriptionById);
 
+// Update subscription by id
+subscriptionRouter.put('/:id', authorize, updateSubscription);
 
-subscriptionRouter.get('/user/:id', (req, res) => {
-    res.send({ body:{ title: "GET all subscriptions by user id"} });
-});
+// Delete subscription by id
+subscriptionRouter.delete('/:id', authorize, deleteSubscription);
 
-subscriptionRouter.put('/:id/cancel', (req, res) => {
-    res.send({ body:{ title: "PUT cancel subscription by id"} });
-});
+// Get all subscriptions for a specific user
+subscriptionRouter.get('/user/:id', authorize, getUserSubscriptions);
 
-subscriptionRouter.get('/upcoming-renewals', (req, res) => {
-    res.send({ body:{ title: "GET all subscriptions with upcoming renewals"} });
-});
-
+// PUT cancel subscription by id
+subscriptionRouter.put('/:id/cancel', authorize, cancelSubscription);
 
 export default subscriptionRouter;

@@ -64,8 +64,9 @@ const subscriptionSchema = new mongoose.Schema({
 
 
 // Auto-calculate renewal date if missing.
-subscriptionSchema.pre('save', function (next) {
-  if(!this.renewalDate) {
+// subscriptionSchema.pre('save', function (next) {
+subscriptionSchema.pre('save', function () {
+  if (!this.renewalDate) {
     const renewalPeriods = {
       daily: 1,
       weekly: 7,
@@ -82,7 +83,7 @@ subscriptionSchema.pre('save', function (next) {
     this.status = 'expired';
   }
 
-  next();
+  // next();
 });
 
 const Subscription = mongoose.model('Subscription', subscriptionSchema);
