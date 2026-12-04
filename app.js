@@ -9,6 +9,7 @@ import authRouter from './routes/auth.routes.js';
 import subscriptionRouter from './routes/subscription.routes.js';
 import errorMiddleware from './middlewares/error.middleware.js';
 import arcjestMiddleware from './middlewares/arcjest.middleware.js';
+import workflowRouter from './routes/workflow.routes.js';
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(express.json()); // Parse JSON bodies
 app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
 app.use(cookieParser()); // Parse cookies for incoming requests
 
+app.use('/api/v1/workflows', workflowRouter);
 app.use(errorMiddleware) // Apply error handling middleware
 app.use(arcjestMiddleware); // Apply Arcjest middleware to all routes
 
