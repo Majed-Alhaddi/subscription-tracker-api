@@ -1,5 +1,6 @@
 import { Router } from "express";
 import authorize from "../middlewares/auth.middleware.js";
+import authorizeRole from "../middlewares/role.middleware.js";
 import {
     cancelSubscription,
     createSubscription,
@@ -15,7 +16,7 @@ const subscriptionRouter = Router();
 
 
 // GET all subscriptions
-subscriptionRouter.get('/', getAllSubscriptions);
+subscriptionRouter.get('/', authorize, authorizeRole('admin'), getAllSubscriptions);
 
 // GET all subscriptions with upcoming renewals
 subscriptionRouter.get('/upcoming-renewals', authorize, getUpcomingRenewals);

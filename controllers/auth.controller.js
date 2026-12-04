@@ -34,6 +34,9 @@ export const signUp = async (req, res, next) => {
         }], { session }
         );
 
+        const user = newUsers[0].toObject();
+        delete user.password;
+
         const token = jwt.sign(
             { userId: newUsers[0]._id, },
             JWT_SECRET,
@@ -49,7 +52,7 @@ export const signUp = async (req, res, next) => {
             message: "User created successfully",
             data: {
                 token,
-                user: newUsers[0],
+                user,
                 // user: {
                 //     id: newUsers[0]._id,
                 //     name: newUsers[0].name,
@@ -97,12 +100,15 @@ export const signIn = async (req, res, next) => {
             { expiresIn: JWT_EXPIRES_IN },
         );
 
+        const userData = user.toObject();
+        delete userData.password;
+
         res.status(200).json({
             success: true,
             message: "User signed in successfully",
             data: {
                 token,
-                user,
+                user: userData,
             }
         });
     } catch (error) {

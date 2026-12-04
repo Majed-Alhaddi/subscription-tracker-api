@@ -19,7 +19,6 @@ app.use(express.urlencoded({ extended: false })); // Parse URL-encoded bodies
 app.use(cookieParser()); // Parse cookies for incoming requests
 
 app.use('/api/v1/workflows', workflowRouter);
-app.use(errorMiddleware) // Apply error handling middleware
 app.use(arcjestMiddleware); // Apply Arcjest middleware to all routes
 
 // Routes
@@ -32,6 +31,8 @@ app.use('/api/v1/subscriptions', subscriptionRouter);
 app.get('/', (req, res) => {
     res.send({ body: 'Subscription Tracker API is running' });
 });
+
+app.use(errorMiddleware); // Apply error handling middleware
 
 // Start the server
 app.listen(PORT, async () => {

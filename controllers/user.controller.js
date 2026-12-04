@@ -3,7 +3,7 @@ import User from "../models/user.model.js";
 // Get all users
 export const getUsers = async (req, res, next) => {
     try {
-        const users = await User.find();
+        const users = await User.find().select('-password');
         res.status(200).json({
             success: true,
             data: users
@@ -17,6 +17,13 @@ export const getUsers = async (req, res, next) => {
 // Get user by id
 export const getUser = async (req, res, next) => {
     try {
+        if (req.user.role !== 'admin' && req.user.id !== req.params.id) {
+            return res.status(403).json({
+                success: false,
+                error: 'Forbidden',
+            });
+        }
+
         const user = await User.findById(req.params.id).select('-password');
 
         if (!user) {
