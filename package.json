@@ -9,11 +9,20 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@arcjet/node": "^1.17.0",
+    "@upstash/qstash": "^2.13.0",
+    "@upstash/workflow": "^1.6.0",
+    "bcryptjs": "^3.0.3",
     "cookie-parser": "~1.4.4",
+    "dayjs": "^1.11.23",
     "debug": "~2.6.9",
     "dotenv": "^18.0.10",
     "express": "~4.16.1",
-    "morgan": "~1.9.1"
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1",
+    "mongoose": "^9.13.2",
+    "morgan": "~1.9.1",
+    "nodemailer": "^10.6.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
