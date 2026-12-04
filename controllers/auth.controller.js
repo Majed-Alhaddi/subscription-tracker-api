@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs"
 import jwt from "jsonwebtoken"
 
 import User from "../models/user.model.js"
+import RevokedToken from "../models/revoked-token.model.js"
 import { JWT_SECRET, JWT_EXPIRES_IN } from "../config/env.js"
 
 // Sign up 
@@ -111,4 +112,18 @@ export const signIn = async (req, res, next) => {
 
 
 // Sign out
-export const signOut = async (req, res, next) => { }
+export const signOut = async (req, res, next) => {
+    try {
+        await RevokedToken.create({
+            tokenHash: req.authToken.hash,
+            expiresAt: req.authToken.expiresAt,
+        });
+
+        res.status(200).json({
+            success: true,
+            message: "User signed out successfully",
+        });
+    } catch (error) {
+        next(error);
+    }
+}
